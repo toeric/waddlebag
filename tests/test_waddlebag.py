@@ -919,6 +919,7 @@ class Uninstalling(TaskCase):
             (home / ".zshrc").write_text(rc)
         asked, out, gone = list(answers), [], []
         with mock.patch.dict(os.environ, {"WADDLEBAG_HOME": str(self.root), "HOME": str(home)}), \
+                mock.patch.object(cli.sys, "platform", "darwin"), \
                 mock.patch.object(cli.launchd, "uninstall", lambda: gone.append(1) or True), \
                 mock.patch.object(cli.shutil, "which", lambda name: which), \
                 mock.patch.object(cli, "_ask", lambda q: asked.pop(0) if asked else "d"), \
